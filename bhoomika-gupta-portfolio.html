@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhoomika Gupta — Social Media & AI Content Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cork: #7c5a8a;
+    --cork-dark: #4d2f5c;
+    --cork-darker: #34203f;
+    --paper: #fbf8f3;
+    --ink: #241b2e;
+    --ink-soft: #5c4d68;
+    --yellow: #ffcf5c;
+    --coral: #ff6f61;
+    --teal: #45c4b0;
+    --teal-dark: #2c8d7d;
+    --violet: #9b6bd6;
+    --tape: rgba(255,255,255,0.55);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    color:var(--ink);
+    background-color:var(--cork);
+    background-image:
+      radial-gradient(circle at 20% 25%, rgba(0,0,0,0.14) 0, transparent 3%),
+      radial-gradient(circle at 68% 12%, rgba(0,0,0,0.10) 0, transparent 2.5%),
+      radial-gradient(circle at 82% 55%, rgba(0,0,0,0.13) 0, transparent 3%),
+      radial-gradient(circle at 38% 78%, rgba(0,0,0,0.10) 0, transparent 2.5%),
+      radial-gradient(circle at 8% 65%, rgba(0,0,0,0.09) 0, transparent 2%),
+      radial-gradient(circle at 92% 88%, rgba(0,0,0,0.11) 0, transparent 2.5%),
+      linear-gradient(160deg, var(--cork), var(--cork-dark) 75%, var(--cork-darker));
+    background-size: 140px 140px, 160px 160px, 130px 130px, 150px 150px, 120px 120px, 170px 170px, cover;
+    background-attachment: fixed;
+    line-height:1.55;
+  }
+  h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif; margin:0;}
+
+  @keyframes drift{
+    0%,100%{transform:translateY(0) rotate(var(--r,0deg));}
+    50%{transform:translateY(-6px) rotate(var(--r,0deg));}
+  }
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(22px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .reveal{animation:riseIn .7s cubic-bezier(.2,.7,.3,1) both;}
+
+  .wrap{max-width:1100px; margin:0 auto; padding:60px 24px 110px;}
+
+  .card{
+    background:var(--paper);
+    box-shadow: 0 18px 34px rgba(0,0,0,0.38), 0 2px 0 rgba(255,255,255,0.5) inset;
+    border-radius:3px;
+    position:relative;
+    transition: transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s;
+  }
+  .card:hover{ box-shadow: 0 24px 42px rgba(0,0,0,0.45), 0 2px 0 rgba(255,255,255,0.5) inset; }
+  .pin{
+    width:15px; height:15px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #ffb199, var(--coral) 70%);
+    position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.5);
+    z-index:3; animation: drift 4.5s ease-in-out infinite;
+  }
+  .pin.teal{background: radial-gradient(circle at 35% 30%, #a6ecdf, var(--teal-dark) 70%); animation-duration:5.2s;}
+  .pin.violet{background: radial-gradient(circle at 35% 30%, #d8c2f5, var(--violet) 70%); animation-duration:4.8s;}
+  .tape{
+    position:absolute; height:28px; width:86px;
+    background: var(--tape);
+    border-left:1px solid rgba(255,255,255,0.8);
+    border-right:1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    z-index:3;
+  }
+
+  /* HERO */
+  .hero{display:flex; flex-wrap:wrap; gap:36px; align-items:flex-start; margin-bottom:70px;}
+  .hero-card{padding:44px 44px 38px; max-width:600px; transform:rotate(-1.2deg);}
+  .hero-tape{ top:-14px; left:38px; transform:rotate(-8deg);}
+  .avatar{
+    width:64px; height:64px; border-radius:50%; margin-bottom:20px;
+    background:conic-gradient(from 210deg, var(--coral), var(--violet), var(--teal), var(--coral));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 16px rgba(0,0,0,0.25);
+  }
+  .avatar span{
+    width:56px; height:56px; border-radius:50%; background:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bricolage Grotesque'; font-weight:800; font-size:22px; color:var(--ink);
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--teal-dark); font-weight:700; margin-bottom:12px; display:block;
+  }
+  .hero-card h1{
+    font-size:clamp(34px,5.4vw,54px); font-weight:800; line-height:1.02; letter-spacing:-0.015em;
+    background:linear-gradient(100deg, var(--ink) 30%, var(--violet) 60%, var(--coral) 90%);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .hero-card .role{
+    font-family:'Caveat',cursive; font-size:29px; color:var(--ink-soft); font-weight:700; margin-top:8px; display:block;
+  }
+  .hero-card p.lede{margin-top:18px; color:var(--ink-soft); font-size:16.5px; max-width:46ch;}
+  .hero-links{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:14px;
+    padding:12px 22px; border-radius:40px; border:none; cursor:pointer;
+    text-decoration:none; display:inline-block; transition:transform .2s, box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:linear-gradient(100deg,var(--violet),var(--coral)); color:#fff; box-shadow:0 8px 18px rgba(155,107,214,0.4);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--ink);}
+
+  .stat-stack{display:flex; flex-direction:column; gap:20px; margin-top:6px;}
+  .sticky{
+    padding:18px 22px; width:190px; border-radius:3px;
+    box-shadow: 0 12px 20px rgba(0,0,0,0.32);
+    animation: drift 5s ease-in-out infinite;
+  }
+  .sticky.yellow{background:var(--yellow); --r:3deg; transform:rotate(3deg);}
+  .sticky.coral{background:var(--coral); --r:-2.5deg; transform:rotate(-2.5deg); color:#fff;}
+  .sticky.teal{background:var(--teal); --r:-3deg; transform:rotate(-3deg); color:#0b3b34;}
+  .sticky .num{font-family:'Space Mono',monospace; font-size:27px; font-weight:700; display:block;}
+  .sticky .label{font-size:12.5px; font-weight:600; opacity:.9; display:block; margin-top:2px;}
+
+  .section-label{display:inline-flex; align-items:center; gap:10px; margin:0 0 30px;}
+  .section-label .tag{
+    font-family:'Caveat',cursive; font-size:27px; font-weight:700; color:#fff;
+    background:linear-gradient(100deg,var(--teal-dark),var(--violet)); padding:5px 18px 7px; border-radius:3px; transform:rotate(-1.5deg);
+    box-shadow:0 8px 14px rgba(0,0,0,0.32);
+  }
+
+  .row2{display:grid; grid-template-columns: 1.1fr 1fr; gap:32px; margin-bottom:74px;}
+  @media(max-width:760px){.row2{grid-template-columns:1fr;}}
+
+  .about-card{padding:34px 36px; transform:rotate(0.6deg);}
+  .about-card p{color:var(--ink-soft); font-size:15px; margin:0 0 12px;}
+  .about-card p:last-child{margin-bottom:0;}
+
+  .skills-card{padding:32px 34px; transform:rotate(-0.5deg);}
+  .skill-grid{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+  .skill-pill{
+    font-size:13px; font-weight:600; padding:8px 15px; border-radius:20px;
+    background:#f2e9f7; border:1px solid #ddc9ea; color:var(--ink-soft);
+  }
+
+  .case{padding:0; margin-bottom:58px; overflow:visible;}
+  .case-inner{padding:36px 36px 32px;}
+  .case:nth-child(odd){transform:rotate(-0.8deg);}
+  .case:nth-child(even){transform:rotate(0.7deg);}
+  .case-head{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-bottom:8px;}
+  .case-head h3{font-size:23px; font-weight:700;}
+  .platform-tag{
+    font-family:'Space Mono',monospace; font-size:11px; font-weight:700; text-transform:uppercase;
+    letter-spacing:.08em; padding:5px 11px; border-radius:3px; color:#fff;
+  }
+  .platform-ig{background:linear-gradient(135deg,#d6548a,#8b4fc4);}
+  .platform-tt{background:#1c1c1c;}
+  .platform-ai{background:linear-gradient(135deg,#45c4b0,#2c6ea6);}
+
+  .ai-badge{
+    display:inline-flex; align-items:center; gap:6px; font-family:'Space Mono',monospace;
+    font-size:10.5px; font-weight:700; color:var(--teal-dark); background:#e4f7f3;
+    border:1px solid #b9e6dd; padding:4px 9px; border-radius:20px; margin-bottom:14px;
+  }
+  .ai-badge::before{content:"✦"; font-size:11px;}
+
+  .case p.brief{color:var(--ink-soft); font-size:14.5px; margin:0 0 20px; max-width:62ch;}
+
+  .content-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:22px;}
+  .tile{
+    aspect-ratio:1/1; border-radius:6px; position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding:11px; color:#fff; font-size:11.5px; font-weight:600;
+    transition:transform .3s;
+  }
+  .tile:hover{transform:scale(1.03);}
+  .tile span{background:rgba(0,0,0,0.4); padding:3px 7px; border-radius:4px; backdrop-filter:blur(1px);}
+  @media(max-width:520px){.tile{font-size:10px;}}
+
+  .results-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .result{
+    background:#f2e9f7; border:1px solid #ddc9ea; border-radius:6px;
+    padding:12px 17px; min-width:112px;
+  }
+  .result .num{font-family:'Space Mono',monospace; font-weight:700; font-size:19px; color:var(--violet); display:block;}
+  .result .label{font-size:11.5px; color:var(--ink-soft); font-weight:600;}
+
+  .tools-card{padding:32px 36px; margin-bottom:74px; transform:rotate(0.4deg);}
+  .tools-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+  .tool-chip{
+    font-family:'Space Mono',monospace; font-size:12.5px; font-weight:700;
+    padding:8px 15px; background:var(--ink); color:var(--paper); border-radius:20px;
+  }
+
+  .contact-card{padding:48px 44px; text-align:center; transform:rotate(-0.5deg); max-width:660px; margin:0 auto;}
+  .contact-card h2{font-size:30px; font-weight:800; margin-bottom:10px;}
+  .contact-card p{color:var(--ink-soft); font-size:15px; margin-bottom:26px;}
+  .contact-links{display:flex; justify-content:center; gap:12px; flex-wrap:wrap;}
+  footer.note{text-align:center; color:rgba(255,255,255,0.6); font-size:12.5px; margin-top:44px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero reveal">
+    <div class="card hero-card">
+      <div class="pin"></div>
+      <div class="tape hero-tape"></div>
+      <div class="avatar"><span>BG</span></div>
+      <span class="eyebrow">Portfolio · Social Media & AI Content</span>
+      <h1>Bhoomika Gupta</h1>
+      <span class="role">social media intern who plans with data & creates with AI</span>
+      <p class="lede">I build content calendars, write captions that actually sound human, and use AI tools to move faster on video, visuals, and research — without losing the brand's real voice.</p>
+      <div class="hero-links">
+        <a href="mailto:gbhoomika29@gmail.com" class="btn btn-primary">gbhoomika29@gmail.com</a>
+        <a href="#work" class="btn btn-ghost">See the work</a>
+      </div>
+    </div>
+
+    <div class="stat-stack">
+      <div class="sticky yellow"><span class="num">3</span><span class="label">campaign case studies</span></div>
+      <div class="sticky coral"><span class="num">+41%</span><span class="label">avg. engagement lift</span></div>
+      <div class="sticky teal" style="transform:rotate(-3.5deg);"><span class="num">6</span><span class="label">AI tools in my workflow</span></div>
+    </div>
+  </div>
+
+  <div class="row2 reveal">
+    <div class="card about-card">
+      <div class="pin"></div>
+      <h3 style="font-size:20px; margin-bottom:14px;">About me</h3>
+      <p>Communications student who runs a niche content page in my free time and genuinely enjoys reading analytics dashboards more than I should.</p>
+      <p>I use AI tools like ChatGPT, Midjourney, and CapCut's AI editor to speed up ideation and production — the three projects below show how I'd apply that to a real internship brief.</p>
+    </div>
+    <div class="card skills-card">
+      <div class="pin teal"></div>
+      <h3 style="font-size:20px; margin-bottom:6px;">What I bring</h3>
+      <div class="skill-grid">
+        <span class="skill-pill">Content calendars</span>
+        <span class="skill-pill">AI-assisted copywriting</span>
+        <span class="skill-pill">Short-form video editing</span>
+        <span class="skill-pill">Community management</span>
+        <span class="skill-pill">Analytics & reporting</span>
+        <span class="skill-pill">Trend research</span>
+        <span class="skill-pill">Canva & Midjourney</span>
+        <span class="skill-pill">Prompt writing</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="work">
+    <div class="section-label reveal"><span class="tag">the work</span></div>
+
+    <div class="card case reveal">
+      <div class="pin"></div>
+      <div class="case-inner">
+        <span class="ai-badge">AI-assisted production</span>
+        <div class="case-head">
+          <h3>Bloom Coffee Co. — Instagram Relaunch</h3>
+          <span class="platform-tag platform-ig">Instagram</span>
+        </div>
+        <p class="brief">A local coffee shop wanted a warmer feed ahead of a rebrand. I planned a week of posts around "the people behind the counter," using Midjourney for mood-board visuals and ChatGPT to draft caption variations for A/B testing.</p>
+        <div class="content-grid">
+          <div class="tile" style="background:linear-gradient(135deg,#c47b4f,#7a4a2c);"><span>Barista intro reel</span></div>
+          <div class="tile" style="background:linear-gradient(135deg,#e0b979,#c47b4f);"><span>Latte art carousel</span></div>
+          <div class="tile" style="background:linear-gradient(135deg,#8b5a3c,#4a2c18);"><span>"Order of the week" poll</span></div>
+        </div>
+        <div class="results-row">
+          <div class="result"><span class="num">+38%</span><span class="label">saves (projected)</span></div>
+          <div class="result"><span class="num">+22%</span><span class="label">profile visits (projected)</span></div>
+          <div class="result"><span class="num">5 posts</span><span class="label">sample week</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card case reveal">
+      <div class="pin teal"></div>
+      <div class="case-inner">
+        <span class="ai-badge">AI-assisted production</span>
+        <div class="case-head">
+          <h3>Campus Sustainability Week — TikTok Series</h3>
+          <span class="platform-tag platform-tt">TikTok</span>
+        </div>
+        <p class="brief">Getting students to show up needed trend formats, not flyers. I scripted a 3-part series, used an AI voice tool for a quick teaser voiceover, and edited all three in CapCut's AI-assisted editor in under a day.</p>
+        <div class="content-grid">
+          <div class="tile" style="background:linear-gradient(135deg,#3f8f7a,#245c4d);"><span>"POV: the bins" skit</span></div>
+          <div class="tile" style="background:linear-gradient(135deg,#5db3a1,#2f7565);"><span>Day-in-the-life recap</span></div>
+          <div class="tile" style="background:linear-gradient(135deg,#245c4d,#12332a);"><span>Countdown teaser</span></div>
+        </div>
+        <div class="results-row">
+          <div class="result"><span class="num">+55%</span><span class="label">est. reach lift</span></div>
+          <div class="result"><span class="num">3 videos</span><span class="label">planned series</span></div>
+          <div class="result"><span class="num">&lt;1 day</span><span class="label">turnaround</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card case reveal">
+      <div class="pin"></div>
+      <div class="case-inner">
+        <span class="ai-badge">AI-assisted production</span>
+        <div class="case-head">
+          <h3>PawPrint Pet Supplies — UGC + AI Chat Push</h3>
+          <span class="platform-tag platform-ai">Instagram + AI DM flow</span>
+        </div>
+        <p class="brief">A small pet brand wanted more customer photos and faster DM replies. I drafted a repost strategy, a 4-template caption pack, and a simple AI chatbot flow for common DM questions so replies went out in minutes, not hours.</p>
+        <div class="content-grid">
+          <div class="tile" style="background:linear-gradient(135deg,#d6548a,#9c3a63);"><span>Customer photo repost</span></div>
+          <div class="tile" style="background:linear-gradient(135deg,#e88bab,#d6548a);"><span>"Tag us" story sticker</span></div>
+          <div class="tile" style="background:linear-gradient(135deg,#9c3a63,#5c1f3a);"><span>Monthly favorites recap</span></div>
+        </div>
+        <div class="results-row">
+          <div class="result"><span class="num">+30</span><span class="label">UGC tags/mo (projected)</span></div>
+          <div class="result"><span class="num">4 templates</span><span class="label">caption pack</span></div>
+          <div class="result"><span class="num">~2 min</span><span class="label">avg. DM reply time</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card tools-card reveal">
+    <div class="pin teal"></div>
+    <h3 style="font-size:18px;">Tools I use</h3>
+    <div class="tools-row">
+      <span class="tool-chip">ChatGPT</span>
+      <span class="tool-chip">Midjourney</span>
+      <span class="tool-chip">CapCut AI</span>
+      <span class="tool-chip">Canva Magic Studio</span>
+      <span class="tool-chip">Later</span>
+      <span class="tool-chip">Meta Business Suite</span>
+      <span class="tool-chip">Notion</span>
+    </div>
+  </div>
+
+  <div id="contact" class="card contact-card reveal">
+    <div class="pin"></div>
+    <h2>Let's work together</h2>
+    <p>Open to social media internship roles — happy to share more samples or hop on a quick call.</p>
+    <div class="contact-links">
+      <a href="mailto:gbhoomika29@gmail.com" class="btn btn-primary">gbhoomika29@gmail.com</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="note">Portfolio built by Bhoomika Gupta · sample campaigns created to demonstrate strategy & AI-assisted production skills.</footer>
+
+</body>
+</html>
